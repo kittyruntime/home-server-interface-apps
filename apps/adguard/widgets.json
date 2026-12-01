@@ -1,0 +1,26 @@
+[
+  {
+    "id": "blocked",
+    "name": "AdGuard Home: share blocked",
+    "hint": "The header value is \"Basic \" followed by user:password in base64.",
+    "path": "/control/stats",
+    "header": {
+      "name": "Authorization",
+      "prefix": "Basic "
+    },
+    "intervalSec": 300,
+    "widget": {
+      "display": "gauge",
+      "value": "$1.num_blocked_filtering / $1.num_dns_queries * 100",
+      "format": "percent",
+      "min": "0",
+      "max": "100"
+    },
+    "translations": {
+      "fr": {
+        "name": "AdGuard Home : part bloquée",
+        "hint": "La valeur de l'en-tête est « Basic » suivi de utilisateur:mot de passe en base64."
+      }
+    }
+  }
+]

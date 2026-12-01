@@ -1,0 +1,23 @@
+[
+  {
+    "id": "active-users",
+    "name": "Nextcloud: active users",
+    "hint": "Set a token with occ config:app:set serverinfo token --value <token>, then paste it.",
+    "path": "/ocs/v2.php/apps/serverinfo/api/v1/info?format=json",
+    "header": {
+      "name": "NC-Token"
+    },
+    "intervalSec": 300,
+    "widget": {
+      "display": "number",
+      "value": "$1.ocs.data.activeUsers.last5minutes",
+      "format": "number"
+    },
+    "translations": {
+      "fr": {
+        "name": "Nextcloud : utilisateurs actifs",
+        "hint": "Définissez un jeton avec occ config:app:set serverinfo token --value <jeton>, puis collez-le."
+      }
+    }
+  }
+]

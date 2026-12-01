@@ -26,6 +26,8 @@ const schema = JSON.parse(readFileSync(path.join(ROOT, "schema/app-manifest.sche
 const ajv = new Ajv2020({ allErrors: true, strict: false })
 addFormats(ajv)
 const validate = ajv.compile(schema)
+// apps/<id>/widgets.json: ready-made dashboard widgets for the app's API.
+const validateWidgets = ajv.compile(JSON.parse(readFileSync(path.join(ROOT, "schema/app-widgets.schema.json"), "utf8")))
 
 
 // Icons are drawn as images by HSI, where an SVG never runs anything; they are
@@ -73,6 +75,9 @@ function iconProblems(svg) {
 }
 
 const apps = []
+// Published beside the apps, at the top of the index: an HSI that does not
+// know them ignores them, and the apps stay valid for it.
+const widgets = {}
 for (const id of readdirSync(path.join(ROOT, "apps")).sort()) {
   const dir = path.join(ROOT, "apps", id)
   let manifest
@@ -89,6 +94,19 @@ for (const id of readdirSync(path.join(ROOT, "apps")).sort()) {
   if (!icon.startsWith("<svg")) fail(id, "icon.svg must start with <svg")
   if (icon.length > 64 * 1024) fail(id, "icon.svg is over 64 KB")
   for (const problem of iconProblems(icon)) fail(id, `icon.svg: ${problem}`)
+  const widgetsPath = path.join(dir, "widgets.json")
+  if (existsSync(widgetsPath)) {
+    let list
+    try { list = JSON.parse(readFileSync(widgetsPath, "utf8")) } catch (e) { fail(id, `widgets.json: ${e.message}`) }
+    if (list !== undefined) {
+      if (!validateWidgets(list)) for (const e of validateWidgets.errors) fail(id, `widgets.json${e.instancePath || "/"} ${e.message}`)
+      else {
+        const ids = list.map(w => w.id)
+        if (new Set(ids).size !== ids.length) fail(id, "widgets.json: two widgets share an id")
+        widgets[id] = list
+      }
+    }
+  }
   apps.push({ ...manifest, icon })
 }
 
@@ -100,11 +118,11 @@ if (errors.length) {
 const d = new Date()
 const pad = n => String(n).padStart(2, "0")
 const version = Number(`${d.getUTCFullYear()}${pad(d.getUTCMonth() + 1)}${pad(d.getUTCDate())}${pad(d.getUTCHours())}${pad(d.getUTCMinutes())}`)
-const body = Buffer.from(JSON.stringify({ schema: 1, version, generatedAt: d.toISOString(), apps }) + "\n")
+const body = Buffer.from(JSON.stringify({ schema: 1, version, generatedAt: d.toISOString(), apps, widgets }) + "\n")
 
 mkdirSync(path.join(ROOT, "dist"), { recursive: true })
 writeFileSync(path.join(ROOT, "dist/catalog.json"), body)
-console.log(`dist/catalog.json: ${apps.length} apps, version ${version}`)
+console.log(`dist/catalog.json: ${apps.length} apps, ${Object.values(widgets).flat().length} widgets, version ${version}`)
 
 if (sign) {
   const pem = process.env.CATALOG_SIGNING_KEY

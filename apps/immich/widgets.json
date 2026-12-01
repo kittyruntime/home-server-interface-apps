@@ -1,0 +1,26 @@
+[
+  {
+    "id": "statistics",
+    "name": "Immich: photos and space",
+    "hint": "Create an API key in Immich (Account settings, API keys) with the server statistics permission.",
+    "path": "/api/server/statistics",
+    "header": {
+      "name": "x-api-key"
+    },
+    "intervalSec": 600,
+    "trackPath": "usage",
+    "widget": {
+      "display": "chart",
+      "value": "$1.photos",
+      "format": "number",
+      "caption": "$1.usage",
+      "captionFormat": "bytes"
+    },
+    "translations": {
+      "fr": {
+        "name": "Immich : photos et espace",
+        "hint": "Créez une clé d'API dans Immich (Paramètres du compte, Clés API) avec la permission des statistiques du serveur."
+      }
+    }
+  }
+]

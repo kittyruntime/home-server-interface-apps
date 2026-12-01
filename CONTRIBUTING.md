@@ -16,8 +16,21 @@
    - `license`, `source`, `docs` and a few `postInstall` first steps;
    - `minHsiVersion`: only when the app uses a manifest field older HSI releases do not know.
 2. Add `apps/<id>/icon.svg`: the app's logo, a plain SVG under 64 KB, with no scripts, event handlers or `foreignObject`.
-3. Run `npm ci && npm run check`.
-4. Open a pull request. The checks validate every app and that every image exists on its registry.
+3. Optionally, add `apps/<id>/widgets.json`: ready-made dashboard widgets for the app's own API (see below).
+4. Run `npm ci && npm run check`.
+5. Open a pull request. The checks validate every app and that every image exists on its registry.
+
+## Dashboard widgets
+
+`apps/<id>/widgets.json` lists up to five widgets an HSI dashboard can show from the app's API. The format is `schema/app-widgets.schema.json`:
+
+- `id`, `name` and `hint` (what to set up in the app first, such as an API key);
+- `port`: the container port of the API, when it is not the app's web port; `path`: the API address;
+- `header`: the header the API key goes in, with a `prefix` such as `Bearer `;
+- `intervalSec`, `trackPath` (a value to keep as a history) and `widget`: how to show the reply (display, value expression, format, caption, list);
+- `translations`: the `name` and `hint` in other languages, by language code (`fr`).
+
+They are published beside the apps, at the top of `catalog.json`, so an HSI release that does not know them still reads every app.
 
 ## Updating an image
 
