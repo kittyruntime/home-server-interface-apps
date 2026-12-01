@@ -1,0 +1,23 @@
+[
+  {
+    "id": "uptime",
+    "name": "Syncthing: uptime",
+    "hint": "The API key is in Syncthing, Actions, Settings.",
+    "path": "/rest/system/status",
+    "header": {
+      "name": "X-API-Key"
+    },
+    "intervalSec": 300,
+    "widget": {
+      "display": "number",
+      "value": "$1.uptime",
+      "format": "duration"
+    },
+    "translations": {
+      "fr": {
+        "name": "Syncthing : temps de fonctionnement",
+        "hint": "La clé d'API est dans Syncthing, Actions, Configuration."
+      }
+    }
+  }
+]

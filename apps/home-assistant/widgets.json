@@ -1,0 +1,25 @@
+[
+  {
+    "id": "sensor",
+    "name": "Home Assistant: a sensor",
+    "hint": "Replace sensor.example by your entity, and paste a long-lived access token after \"Bearer \".",
+    "path": "/api/states/sensor.example",
+    "header": {
+      "name": "Authorization",
+      "prefix": "Bearer "
+    },
+    "intervalSec": 60,
+    "widget": {
+      "display": "number",
+      "value": "$1.state",
+      "format": "text",
+      "caption": "$1.attributes.friendly_name"
+    },
+    "translations": {
+      "fr": {
+        "name": "Home Assistant : un capteur",
+        "hint": "Remplacez sensor.example par votre entité, et collez un jeton d'accès longue durée après « Bearer »."
+      }
+    }
+  }
+]

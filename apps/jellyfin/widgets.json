@@ -1,0 +1,28 @@
+[
+  {
+    "id": "playing",
+    "name": "Jellyfin: playing now",
+    "hint": "Create an API key in Jellyfin (Dashboard, API keys) and paste it as the header value.",
+    "path": "/Sessions?activeWithinSeconds=120",
+    "header": {
+      "name": "X-Emby-Token"
+    },
+    "intervalSec": 60,
+    "widget": {
+      "display": "list",
+      "value": "count($1, \"NowPlayingItem\")",
+      "format": "number",
+      "list": {
+        "path": "$1",
+        "label": "@.UserName",
+        "value": "@.NowPlayingItem.Name"
+      }
+    },
+    "translations": {
+      "fr": {
+        "name": "Jellyfin : lectures en cours",
+        "hint": "Créez une clé d'API dans Jellyfin (Tableau de bord, Clés API) et collez-la comme valeur de l'en-tête."
+      }
+    }
+  }
+]
